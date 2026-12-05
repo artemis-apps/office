@@ -6,7 +6,7 @@
   "icon": "icon.svg",
   "runtime": 1,
   "bundle": {
-    "url": "https://github.com/ismou-workspace/office/releases/download/v0.1.1/ismou-office-0.1.1.tar.gz",
-    "sha256": "ede783ac991b251109645906f58423bcfc8e65190d523af9c1de3ba8d505cd5a"
+    "url": "https://github.com/ismou-workspace/office/releases/download/v0.2.0/ismou-office-0.2.0.tar.gz",
+    "sha256": "1e45a4261f9beadc5e4ed3eaab4a5069085a34d49956aeafc0b62d69d07bafc1"
   }
 }
