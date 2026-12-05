@@ -1,0 +1,36 @@
+import { AppAccountMenu, AppLauncher, useAppSession } from '@ismou-workspace/app-react';
+import { AppFrame, AppIcon, SidebarNav, SidebarNavItem } from '@ismou-workspace/ui';
+import { FileTextIcon, GearSixIcon } from '@phosphor-icons/react';
+import { Link, Outlet, useMatch } from 'react-router';
+import { OFFICE_WEB_PATHS } from '../../app.paths';
+import { useMessages } from '../../translations';
+
+/** Office's frame around its own pages: what it is, and the settings for administrators. */
+export function OfficeLayout() {
+  const t = useMessages().layout;
+  const { administrator } = useAppSession();
+  const inSettings = useMatch(OFFICE_WEB_PATHS.settings) !== null;
+  return (
+    <AppFrame
+      appIcon={<AppIcon brand="office" />}
+      appName={t.appName}
+      brandLink={<Link to={OFFICE_WEB_PATHS.home} />}
+      navigation={
+        <SidebarNav label={t.navigation}>
+          <SidebarNavItem asChild active={!inSettings} icon={<FileTextIcon />}>
+            <Link to={OFFICE_WEB_PATHS.home}>{t.home}</Link>
+          </SidebarNavItem>
+          {administrator && (
+            <SidebarNavItem asChild active={inSettings} icon={<GearSixIcon />}>
+              <Link to={OFFICE_WEB_PATHS.settings}>{t.settings}</Link>
+            </SidebarNavItem>
+          )}
+        </SidebarNav>
+      }
+      actions={<AppLauncher />}
+      account={<AppAccountMenu />}
+    >
+      <Outlet />
+    </AppFrame>
+  );
+}
