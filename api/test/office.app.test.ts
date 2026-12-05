@@ -1,4 +1,8 @@
-import { APP_PROTOCOL_PATHS, type AppManifest, AppManifestSchema } from '@ismou-workspace/contracts';
+import {
+  APP_PROTOCOL_PATHS,
+  type AppManifest,
+  AppManifestSchema,
+} from '@ismou-workspace/contracts';
 import { kindIconPath } from '@ismou-workspace/office-contracts';
 import { kindIconSvg } from '@ismou-workspace/ui/brand/kind-icons';
 import { describe, expect, it } from 'vitest';
